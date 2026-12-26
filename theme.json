@@ -250,7 +250,7 @@
 	"styles": {
 		"background": {
 			"backgroundImage": {
-				"url": "file:./assets/images/concrete.jpg"
+				"url": "file:./build/images/concrete.jpg"
 			},
 			"backgroundPosition": "top center",
 			"backgroundRepeat": "repeat",
