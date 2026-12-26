@@ -1,0 +1,51 @@
+@use 'sass:map';
+@use 'config' as *;
+
+/// Most columns the product grid shows.
+///
+/// @type Number
+$product-columns: 4;
+
+/// Minimum product column width, 256px.
+///
+/// @type Number
+$product-min-col: 16rem;
+
+/// Product column width when the grid is at its most columns.
+///
+/// @type String
+$product-max-columns-width: calc( ( 100% - #{ $product-columns - 1 } * #{ spacing( 50 ) } ) / #{ $product-columns } );
+
+
+/* Fluid grids
+------------------------------------------------------------------ */
+
+/* Two columns that stack when they no longer fit at their minimum width. */
+.home .wp-block-cover .wp-block-columns,
+.single-product .wp-block-columns:has(.woocommerce-product-gallery),
+.woocommerce-checkout form.checkout {
+	// display: grid;
+	// gap: spacing( 40 );
+	// grid-template-columns: repeat(auto-fit, minmax(min(100%, #{ map.get( $grid-min-cols, 2 ) }), 1fr));
+
+	@include auto-grid( 2 );
+}
+
+.wp-site-blocks ul.wc-block-product-template {
+	// display: grid;
+	// gap: spacing( 40 );
+	// grid-template-columns: repeat(auto-fill, minmax(max(#{ $product-min-col }, #{ $product-max-columns-width }), 1fr));
+
+	@include auto-grid( $product-columns, $product-min-col );
+
+	> li {
+		max-width: none;
+		width: auto;
+	}
+}
+
+.cart-collaterals .cart_totals {
+	float: none;
+	margin-inline-start: auto;
+	width: min(100%, 38rem);
+}

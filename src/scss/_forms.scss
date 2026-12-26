@@ -1,0 +1,91 @@
+@use 'config' as *;
+
+/* Form controls
+------------------------------------------------------------------ */
+
+// :where() keeps the specificity at zero, so blocks and plugins can override.
+:where(
+	input:not([type='checkbox'], [type='radio'], [type='submit'], [type='button'], [type='image'], [type='range'], [type='color']),
+	select,
+	textarea
+) {
+	background-color: color( 'white' );
+	border: custom( 'border-width', 'medium' ) solid color( 'contrast' );
+	border-radius: 0;
+	color: color( 'contrast' );
+	font-family: font( 'body' );
+	font-size: font-size( 'larger' );
+	padding: spacing( 20 ) spacing( 30 );
+	width: 100%;
+
+	&::placeholder {
+		color: color( 'accent-3' );
+		opacity: 1;
+	}
+
+	&:focus-visible {
+		outline: custom( 'border-width', 'medium' ) solid color( 'accent-1' );
+		outline-offset: 2px;
+	}
+
+	&:disabled {
+		background-color: color( 'accent-6' );
+		color: color( 'accent-3' );
+	}
+}
+
+:where(input:not([type='checkbox'], [type='radio'], [type='submit'], [type='button']), select) {
+	min-height: custom( 'control', 'height' );
+}
+
+:where(label) {
+	display: block;
+	font-weight: 700;
+}
+
+:where(input[type='checkbox'], input[type='radio']) {
+	accent-color: color( 'accent-1' );
+}
+
+
+.woocommerce {
+	&.wc-block-catalog-sorting :where(select.orderby) {
+		font-size: font-size( 'normal' );
+	}
+}
+
+// .woocommerce,
+// .woocommerce-page {
+// 	.input-text,
+// 	.qty,
+// 	select,
+// 	.select2-container .select2-selection--single {
+// 		background-color: color( 'white' );
+// 		border: custom( 'border-width', 'medium' ) solid color( 'contrast' );
+// 		border-radius: 0;
+// 		color: color( 'contrast' );
+// 		font-family: font( 'body' );
+// 		font-size: font-size( 'larger' );
+// 		min-height: custom( 'control', 'height' );
+// 		padding: spacing( 20 ) spacing( 30 );
+// 	}
+
+// 	.qty {
+// 		font-weight: 700;
+// 		text-align: center;
+// 	}
+
+// 	.input-text::placeholder {
+// 		color: color( 'accent-3' );
+// 		opacity: 1;
+// 	}
+
+// 	.form-row label {
+// 		font-weight: 700;
+// 	}
+
+// 	input[type='checkbox'],
+// 	input[type='radio'] {
+// 		accent-color: color( 'accent-1' );
+// 	}
+// }

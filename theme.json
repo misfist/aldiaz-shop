@@ -6,14 +6,23 @@
 		"useRootPaddingAwareAlignments": true,
 		"layout": {
 			"contentSize": "64rem",
-			"wideSize": "86rem"
+			"wideSize": "76.25rem"
 		},
 		"custom": {
 			"lineHeight": {
+				"x-small": "0.95",
 				"small": "1.2",
 				"medium": "1.4",
 				"normal": "1.6",
 				"large": "2"
+			},
+			"borderWidth": {
+				"thin": "1px",
+				"medium": "2px",
+				"thick": "6px"
+			},
+			"control": {
+				"height": "3.5rem"
 			}
 		},
 		"color": {
@@ -33,17 +42,17 @@
 				},
 				{
 					"slug": "base",
-					"color": "#ffffff",
+					"color": "#dbdad8",
 					"name": "Base"
 				},
 				{
 					"slug": "contrast",
-					"color": "#000000",
+					"color": "#231f20",
 					"name": "Contrast"
 				},
 				{
 					"slug": "accent-1",
-					"color": "#c8102e",
+					"color": "#e0161d",
 					"name": "Accent 1"
 				},
 				{
@@ -76,6 +85,11 @@
 		"spacing": {
 			"defaultSpacingSizes": false,
 			"spacingSizes": [
+				{
+					"slug": "10",
+					"size": "0.25rem",
+					"name": "3X-Small"
+				},
 				{
 					"slug": "20",
 					"size": "0.5rem",
@@ -119,13 +133,44 @@
 			"fontFamilies": [
 				{
 					"slug": "body",
-					"fontFamily": "system-ui, sans-serif",
-					"name": "Body"
+					"fontFamily": "\"Archivo Narrow\", \"Franklin Gothic Medium Cond\", \"Arial Narrow\", sans-serif",
+					"name": "Body",
+					"fontFace": [
+						{
+							"fontFamily": "Archivo Narrow",
+							"fontStyle": "normal",
+							"fontWeight": "400 700",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./build/fonts/archivo-narrow/ArchivoNarrow-VariableFont_wght.ttf"
+							]
+						},
+						{
+							"fontFamily": "Archivo Narrow",
+							"fontStyle": "italic",
+							"fontWeight": "400 700",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./build/fonts/archivo-narrow/ArchivoNarrow-Italic-VariableFont_wght.ttf"
+							]
+						}
+					]
 				},
 				{
 					"slug": "heading",
-					"fontFamily": "system-ui, sans-serif",
-					"name": "Heading"
+					"fontFamily": "\"League Gothic\", \"Franklin Gothic Condensed\", \"Arial Narrow\", sans-serif",
+					"name": "Heading",
+					"fontFace": [
+						{
+							"fontFamily": "League Gothic",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./build/fonts/league-gothic/LeagueGothic-Regular-VariableFont_wdth.ttf"
+							]
+						}
+					]
 				},
 				{
 					"slug": "monospace",
@@ -166,24 +211,36 @@
 				{
 					"slug": "large",
 					"size": "1.75rem",
+					"fluid": {
+						"min": "1.5rem",
+						"max": "1.75rem"
+					},
 					"name": "Large"
 				},
 				{
 					"slug": "x-large",
-					"size": "3.375rem",
+					"size": "3rem",
+					"fluid": {
+						"min": "2.5rem",
+						"max": "3rem"
+					},
 					"name": "X-Large"
 				},
 				{
 					"slug": "xx-large",
-					"size": "4rem",
+					"size": "6.5rem",
+					"fluid": {
+						"min": "3.75rem",
+						"max": "6.5rem"
+					},
 					"name": "XX-Large"
 				},
 				{
 					"slug": "xxx-large",
-					"size": "8.25rem",
+					"size": "11.25rem",
 					"fluid": {
-						"min": "2.5rem",
-						"max": "8.25rem"
+						"min": "5.25rem",
+						"max": "11.25rem"
 					},
 					"name": "XXX-Large"
 				}
@@ -191,16 +248,25 @@
 		}
 	},
 	"styles": {
+		"background": {
+			"backgroundImage": {
+				"url": "file:./assets/images/concrete.jpg"
+			},
+			"backgroundPosition": "top center",
+			"backgroundRepeat": "repeat",
+			"backgroundSize": "1400px"
+		},
 		"color": {
 			"background": "var:preset|color|base",
 			"text": "var:preset|color|contrast"
 		},
 		"typography": {
 			"fontFamily": "var:preset|font-family|body",
-			"fontSize": "var:preset|font-size|normal",
+			"fontSize": "var:preset|font-size|larger",
 			"lineHeight": "var:custom|line-height|normal"
 		},
 		"spacing": {
+			"blockGap": "var:preset|spacing|40",
 			"padding": {
 				"left": "var:preset|spacing|40",
 				"right": "var:preset|spacing|40"
@@ -209,27 +275,47 @@
 		"elements": {
 			"link": {
 				"color": {
-					"text": "var:preset|color|accent-1"
-				},
-				":hover": {
-					"color": {
-						"text": "var:preset|color|contrast"
-					}
+					"text": "currentColor"
 				}
 			},
 			"heading": {
 				"typography": {
 					"fontFamily": "var:preset|font-family|heading",
-					"lineHeight": "var:custom|line-height|small"
+					"lineHeight": "var:custom|line-height|x-small",
+					"fontWeight": "400",
+					"textTransform": "uppercase"
+				}
+			},
+			"h1": {
+				"typography": {
+					"fontSize": "var:preset|font-size|xx-large"
+				}
+			},
+			"h2": {
+				"typography": {
+					"fontSize": "var:preset|font-size|x-large"
+				}
+			},
+			"h3": {
+				"typography": {
+					"fontSize": "var:preset|font-size|x-large"
+				}
+			},
+			"h4": {
+				"typography": {
+					"fontSize": "var:preset|font-size|large"
 				}
 			},
 			"button": {
 				"color": {
-					"background": "var:preset|color|contrast",
-					"text": "var:preset|color|base"
+					"background": "var:preset|color|accent-1",
+					"text": "var:preset|color|white"
 				},
 				"border": {
-					"radius": "0"
+					"color": "var:preset|color|accent-1",
+					"radius": "0",
+					"style": "solid",
+					"width": "var:custom|border-width|medium"
 				},
 				"spacing": {
 					"padding": {
@@ -239,17 +325,109 @@
 						"right": "var:preset|spacing|50"
 					}
 				},
+				"typography": {
+					"fontFamily": "var:preset|font-family|heading",
+					"fontSize": "var:preset|font-size|large",
+					"fontWeight": "400",
+					"letterSpacing": "0.025em",
+					"lineHeight": "var:custom|line-height|x-small",
+					"textDecoration": "none",
+					"textTransform": "uppercase"
+				},
 				":hover": {
+					"border": {
+						"color": "var:preset|color|contrast"
+					},
 					"color": {
-						"background": "var:preset|color|accent-1",
-						"text": "var:preset|color|base"
+						"background": "var:preset|color|contrast",
+						"text": "var:preset|color|white"
 					}
 				},
 				":focus": {
+					"border": {
+						"color": "var:preset|color|contrast"
+					},
 					"color": {
-						"background": "var:preset|color|accent-1",
-						"text": "var:preset|color|base"
+						"background": "var:preset|color|contrast",
+						"text": "var:preset|color|white"
 					}
+				}
+			}
+		},
+		"blocks": {
+			"core/navigation": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|heading",
+					"fontSize": "var:preset|font-size|large",
+					"letterSpacing": "0.02em",
+					"lineHeight": "var:custom|line-height|x-small",
+					"textTransform": "uppercase"
+				}
+			},
+			"core/post-title": {
+				"elements": {
+					"link": {
+						"typography": {
+							"textDecoration": "none"
+						}
+					}
+				}
+			},
+			"core/quote": {
+				"border": {
+					"width": "0"
+				},
+				"color": {
+					"background": "var:preset|color|contrast",
+					"text": "var:preset|color|white"
+				},
+				"spacing": {
+					"padding": {
+						"top": "var:preset|spacing|50",
+						"right": "var:preset|spacing|50",
+						"bottom": "var:preset|spacing|50",
+						"left": "var:preset|spacing|50"
+					}
+				},
+				"typography": {
+					"fontSize": "var:preset|font-size|large",
+					"fontStyle": "italic",
+					"fontWeight": "700",
+					"lineHeight": "var:custom|line-height|small"
+				},
+				"elements": {
+					"cite": {
+						"color": {
+							"text": "var:preset|color|accent-5"
+						},
+						"typography": {
+							"fontSize": "var:preset|font-size|larger",
+							"fontStyle": "normal",
+							"fontWeight": "400"
+						}
+					}
+				}
+			},
+			"core/site-title": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|heading",
+					"fontSize": "var:preset|font-size|large",
+					"lineHeight": "var:custom|line-height|x-small",
+					"textTransform": "uppercase"
+				},
+				"elements": {
+					"link": {
+						"typography": {
+							"textDecoration": "none"
+						}
+					}
+				}
+			},
+			"woocommerce/product-price": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|heading",
+					"fontSize": "var:preset|font-size|large",
+					"lineHeight": "var:custom|line-height|x-small"
 				}
 			}
 		}

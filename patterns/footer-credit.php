@@ -5,8 +5,8 @@
  * Inserter: no
  */
 ?>
-<!-- wp:columns {"verticalAlignment":"top","metadata":{"patternName":"aldiaz-shop/footer-credit","name":"Footer Credit"}} -->
-<div class="wp-block-columns are-vertically-aligned-top">
+ <!-- wp:columns {"verticalAlignment":"top","metadata":{"patternName":"aldiaz-shop/footer-credit","name":"Footer Credit"},"align":"wide","className":"align-wide"} -->
+    <div class="wp-block-columns alignwide are-vertically-aligned-top is-not-stacked-on-mobile align-wide">
 	<!-- wp:column {"verticalAlignment":"top"} -->
 	<div class="wp-block-column is-vertically-aligned-top">
 		<!-- wp:site-title /-->

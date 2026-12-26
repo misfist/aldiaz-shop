@@ -7,4 +7,27 @@
 // @forward 'wp-block-sass-utilities/config' with (
 //   $breakpoints: ( sm: 600px, md: 782px, lg: 1200px )
 // );
-@forward 'wp-block-sass-utilities/config';
+@forward 'wp-block-sass-utilities/config' with (
+	$color-pairs: (
+		'black': 'white',
+		'white': 'black',
+		'base': 'contrast',
+		'contrast': 'white',
+		'accent-1': 'white',
+		'accent-2': 'white',
+		'accent-3': 'white',
+		'accent-4': 'black',
+		'accent-5': 'black',
+		'accent-6': 'black',
+	)
+);
+
+@forward 'wp-block-sass-utilities/components/button' with (
+    $button-background: 'accent-1',
+	$button-radius: 0
+);
+
+@forward 'wp-block-sass-utilities/components/card' with (
+    $card-radius: 0,
+	$card-title-spacing: 0
+);

@@ -15,7 +15,7 @@ optgroup,
 textarea {
 	color: color('contrast');
 	font-family: font('body');
-	font-size: font-size('normal');
+	font-size: font-size('larger');
 	line-height: line-height('normal');
 }
 
@@ -30,6 +30,7 @@ h6 {
 	clear: both;
 	font-family: font('heading');
 	line-height: line-height('small');
+	text-wrap: balance;
 }
 
 h1 {

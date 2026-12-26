@@ -1,5 +1,43 @@
 @use '../config' as *;
 
+/* Header and footer bands
+------------------------------------------------------------------ */
+
+.wp-site-blocks {
+	> header,
+	> footer {
+		background-color: color( 'contrast' );
+		color: color( 'white' );
+
+		.wp-block-separator {
+			display: none;
+		}
+
+		:focus-visible {
+			outline-color: color( 'white' );
+		}
+	}
+
+	> header {
+		.wp-block-navigation-item__content:hover {
+			text-decoration: underline;
+			text-decoration-thickness: custom( 'border-width', 'medium' );
+		}
+
+		/* The open phone menu sits on the same black as the band. */
+		.wp-block-navigation__responsive-container.is-menu-open {
+			background-color: color( 'contrast' );
+			color: color( 'white' );
+		}
+
+		.wc-block-mini-cart__badge {
+			background-color: color( 'accent-1' );
+			border-radius: 0;
+			color: color( 'white' );
+		}
+	}
+}
+
 .site-footer {
 	margin-top: spacing(70);
 	padding-top: spacing(60);
