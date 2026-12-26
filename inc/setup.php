@@ -2,10 +2,10 @@
 /**
  * Theme setup
  *
- * @package Block_Starter
+ * @package Al_Diaz_Shop
  */
 
-namespace Block_Starter;
+namespace Al_Diaz_Shop;
 
 /**
  * Register theme support, load translations and add the editor stylesheet.
@@ -15,7 +15,7 @@ namespace Block_Starter;
  * @return void
  */
 function setup(): void {
-	load_theme_textdomain( 'block-starter', get_template_directory() . '/languages' );
+	load_theme_textdomain( 'aldiaz-shop', get_template_directory() . '/languages' );
 
 	add_theme_support( 'automatic-feed-links' );
 	add_theme_support( 'title-tag' );

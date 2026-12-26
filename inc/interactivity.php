@@ -6,12 +6,12 @@
  * toggles the class `is-open` when clicked. See the README for how to use it
  * or remove it.
  *
- * @package Block_Starter
+ * @package Al_Diaz_Shop
  */
 
-namespace Block_Starter;
+namespace Al_Diaz_Shop;
 
-const EXAMPLE_NAMESPACE = 'block-starter/example';
+const EXAMPLE_NAMESPACE = 'aldiaz-shop/example';
 const EXAMPLE_ANCHOR    = 'interactivity-example';
 
 /**

@@ -1,4 +1,4 @@
-# Block Starter
+# Al Diaz Shop
 
 A starter block theme. It sets up the palette, `theme.json`, SCSS build, templates, patterns and an Interactivity API example, so a new site starts from a working base.
 
@@ -108,28 +108,28 @@ Copy this theme, then replace the name everywhere it appears. The names used her
 
 | Form | Value |
 |---|---|
-| Folder and text domain | `block-starter` |
-| PHP namespace | `Block_Starter` |
-| Display name | `Block Starter` |
+| Folder and text domain | `aldiaz-shop` |
+| PHP namespace | `Al_Diaz_Shop` |
+| Display name | `Al Diaz Shop` |
 
 | Where | What to replace |
 |---|---|
-| Theme folder | `block-starter` |
+| Theme folder | `aldiaz-shop` |
 | `style.css` | `Theme Name`, `Text Domain`, `Description` |
 | `package.json` | `name`, `description` |
-| `functions.php` | `namespace Block_Starter;`, `@package Block_Starter`, and `Block Starter` in the file docblock |
-| `inc/setup.php`, `inc/enqueue.php`, `inc/helpers.php`, `inc/hooks.php`, `inc/blocks.php`, `inc/interactivity.php` | `namespace Block_Starter;` and `@package Block_Starter` |
-| `inc/setup.php`, `inc/blocks.php` | The text domain `block-starter`, in `load_theme_textdomain()` and in `__()` calls |
-| `inc/enqueue.php` | The handles `block-starter-style`, `block-starter-scripts` and `block-starter-interactivity` |
-| `inc/blocks.php` | The `PATTERN_CATEGORY` value `block-starter`, and the label `Block Starter` |
-| `inc/interactivity.php` and `src/js/interactivity/example/index.js` | The store namespace `block-starter/example`. The PHP and JavaScript values must match. |
-| `patterns/*.php` | `Slug: block-starter/...`, `Categories: block-starter`, the text domain, and `patternName` in `footer-credit.php` |
-| `templates/*.html` and `parts/footer.html` | The pattern slugs `block-starter/...` |
+| `functions.php` | `namespace Al_Diaz_Shop;`, `@package Al_Diaz_Shop`, and `Al Diaz Shop` in the file docblock |
+| `inc/setup.php`, `inc/enqueue.php`, `inc/helpers.php`, `inc/hooks.php`, `inc/blocks.php`, `inc/interactivity.php` | `namespace Al_Diaz_Shop;` and `@package Al_Diaz_Shop` |
+| `inc/setup.php`, `inc/blocks.php` | The text domain `aldiaz-shop`, in `load_theme_textdomain()` and in `__()` calls |
+| `inc/enqueue.php` | The handles `aldiaz-shop-style`, `aldiaz-shop-scripts` and `aldiaz-shop-interactivity` |
+| `inc/blocks.php` | The `PATTERN_CATEGORY` value `aldiaz-shop`, and the label `Al Diaz Shop` |
+| `inc/interactivity.php` and `src/js/interactivity/example/index.js` | The store namespace `aldiaz-shop/example`. The PHP and JavaScript values must match. |
+| `patterns/*.php` | `Slug: aldiaz-shop/...`, `Categories: aldiaz-shop`, the text domain, and `patternName` in `footer-credit.php` |
+| `templates/*.html` and `parts/footer.html` | The pattern slugs `aldiaz-shop/...` |
 
 To check that nothing was missed, search for all three forms. The search should find nothing once the rename is done:
 
 ```sh
-grep -rn "Block_Starter\|block-starter\|Block Starter" . --exclude-dir=node_modules --exclude-dir=.git
+grep -rn "Al_Diaz_Shop\|aldiaz-shop\|Al Diaz Shop" . --exclude-dir=node_modules --exclude-dir=.git
 ```
 
 Then run `yarn build` again, so `build/` matches the new names.

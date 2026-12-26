@@ -2,10 +2,10 @@
 /**
  * Hooks
  *
- * @package Block_Starter
+ * @package Al_Diaz_Shop
  */
 
-namespace Block_Starter;
+namespace Al_Diaz_Shop;
 
 /**
  * Add custom classes to the array of body classes.

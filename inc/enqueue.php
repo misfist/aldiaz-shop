@@ -2,14 +2,14 @@
 /**
  * Enqueue scripts and styles
  *
- * @package Block_Starter
+ * @package Al_Diaz_Shop
  */
 
-namespace Block_Starter;
+namespace Al_Diaz_Shop;
 
-const STYLE_HANDLE         = 'block-starter-style';
-const SCRIPT_HANDLE        = 'block-starter-scripts';
-const INTERACTIVITY_HANDLE = 'block-starter-interactivity';
+const STYLE_HANDLE         = 'aldiaz-shop-style';
+const SCRIPT_HANDLE        = 'aldiaz-shop-scripts';
+const INTERACTIVITY_HANDLE = 'aldiaz-shop-interactivity';
 
 /**
  * Enqueue the front-end styles, scripts and interactivity module.

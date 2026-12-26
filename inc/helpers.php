@@ -2,10 +2,10 @@
 /**
  * Helpers
  *
- * @package Block_Starter
+ * @package Al_Diaz_Shop
  */
 
-namespace Block_Starter;
+namespace Al_Diaz_Shop;
 
 /**
  * Extract an ID from a class name, such as the post ID in `post-42`.

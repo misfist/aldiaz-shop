@@ -1,9 +1,9 @@
 <?php
 /**
  * Title: Post Navigation Links
- * Slug: block-starter/post-navigation-links
+ * Slug: aldiaz-shop/post-navigation-links
  * Description: Single post navigation link
- * Categories: block-starter
+ * Categories: aldiaz-shop
  * Keywords: navigation
  */
 ?>

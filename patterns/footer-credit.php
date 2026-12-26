@@ -1,11 +1,11 @@
 <?php
 /**
  * Title: Footer Credit
- * Slug: block-starter/footer-credit
+ * Slug: aldiaz-shop/footer-credit
  * Inserter: no
  */
 ?>
-<!-- wp:columns {"verticalAlignment":"top","metadata":{"patternName":"block-starter/footer-credit","name":"Footer Credit"}} -->
+<!-- wp:columns {"verticalAlignment":"top","metadata":{"patternName":"aldiaz-shop/footer-credit","name":"Footer Credit"}} -->
 <div class="wp-block-columns are-vertically-aligned-top">
 	<!-- wp:column {"verticalAlignment":"top"} -->
 	<div class="wp-block-column is-vertically-aligned-top">
@@ -25,7 +25,7 @@
 		<p class="has-text-align-right"><?php
 			printf(
 				/* translators: 1: current year, 2: site name */
-				esc_html__( '© %1$s %2$s', 'block-starter' ),
+				esc_html__( '© %1$s %2$s', 'aldiaz-shop' ),
 				esc_html( gmdate( 'Y' ) ),
 				esc_html( get_bloginfo( 'name' ) )
 			);

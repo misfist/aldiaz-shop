@@ -2,12 +2,12 @@
 /**
  * Blocks
  *
- * @package Block_Starter
+ * @package Al_Diaz_Shop
  */
 
-namespace Block_Starter;
+namespace Al_Diaz_Shop;
 
-const PATTERN_CATEGORY = 'block-starter';
+const PATTERN_CATEGORY = 'aldiaz-shop';
 
 /**
  * Register the pattern category.
@@ -18,7 +18,7 @@ const PATTERN_CATEGORY = 'block-starter';
  */
 function register_pattern_category(): void {
 	$args = array(
-		'label' => __( 'Block Starter', 'block-starter' ),
+		'label' => __( 'Al Diaz Shop', 'aldiaz-shop' ),
 	);
 
 	register_block_pattern_category( PATTERN_CATEGORY, $args );
@@ -41,7 +41,7 @@ function get_block_styles(): array {
 		// 'core/button' => array(
 		// array(
 		// 'name'  => 'small',
-		// 'label' => __( 'Small', 'block-starter' ),
+		// 'label' => __( 'Small', 'aldiaz-shop' ),
 		// ),
 		// ),
 	);

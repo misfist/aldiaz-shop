@@ -1,11 +1,11 @@
 <?php
 /**
- * Block Starter theme functions
+ * Al Diaz Shop theme functions
  *
- * @package Block_Starter
+ * @package Al_Diaz_Shop
  */
 
-namespace Block_Starter;
+namespace Al_Diaz_Shop;
 
 /**
  * Load all files from the /inc directory.

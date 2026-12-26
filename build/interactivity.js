@@ -1,1 +1,1 @@
-import{getContext as _,store as t}from"@wordpress/interactivity";t(`block-starter/example`,{actions:{toggle(){let t=_();t.isOpen=!t.isOpen}}});
+import{getContext as _,store as t}from"@wordpress/interactivity";t(`aldiaz-shop/example`,{actions:{toggle(){let t=_();t.isOpen=!t.isOpen}}});

@@ -1,6 +1,6 @@
 import { store, getContext } from '@wordpress/interactivity';
 
-store( 'block-starter/example', {
+store( 'aldiaz-shop/example', {
 	actions: {
 		toggle() {
 			const context = getContext();
