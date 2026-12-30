@@ -4,9 +4,17 @@
 .wc-block-product-template:not( .featured-products, .product_visibility-featured ) {
 	margin-left: 0;
 
+	.wc-block-product {
+		margin-top: 0;
+	}
+
 	.wp-block-woocommerce-product-price {
 		margin-top: 0;
 		color: color( 'base' );
+	}
+
+	.card-header {
+		background-color: color( 'white' );
 	}
 
 	.wp-block-post-title {
@@ -31,6 +39,8 @@
 		}
 	}
 }
+
+
 /* Cart and checkout tables
 ------------------------------------------------------------------ */
 

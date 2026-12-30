@@ -54,6 +54,7 @@ ol {
 
 	.card-title {
 		@include card-title;
+		justify-content: center;
 	}
 
 	.card-body {
@@ -77,15 +78,48 @@ ol {
 /* Notices
 ------------------------------------------------------------------ */
 
-.wc-block-components-notice-banner {
+// .wc-block-components-notice-banner {
+// 	background-color: color( 'contrast' );
+// 	border: 0;
+// 	border-radius: 0;
+// 	color: color( 'white' );
+// 	font-size: font-size( 'larger' );
+
+// 	> .wc-block-components-notice-banner__content .wc-forward {
+// 		color: color( 'white' );
+// 		opacity: 1;
+// 	}
+
+// 	&.is-error {
+// 		background-color: color( 'accent-1' );
+// 	}
+// }
+
+
+/* [class] makes this outrank WooCommerce's colors for .is-success, .is-info and .is-warning. */
+.wc-block-components-notice-banner,
+.wp-site-blocks .wc-block-components-notice-banner[class] {
 	background-color: color( 'contrast' );
 	border: 0;
 	border-radius: 0;
 	color: color( 'white' );
-	font-size: font-size( 'larger' );
+	font-size: font-size( 'normal' );
+
+	> svg {
+		background-color: color( 'white' );
+		fill: color( 'contrast' );
+	}
+
+	> .wc-block-components-notice-banner__content:has(> .wc-forward) {
+		align-items: center;
+		display: flex;
+		gap: spacing( 30 );
+		justify-content: space-between;
+	}
 
 	> .wc-block-components-notice-banner__content .wc-forward {
-		color: color( 'white' );
+		color: color( 'white' ) !important; /* WooCommerce sets this color with !important. */
+		flex-shrink: 0;
 		opacity: 1;
 	}
 

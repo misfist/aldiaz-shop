@@ -10,7 +10,7 @@
 		},
 		"custom": {
 			"lineHeight": {
-				"x-small": "0.95",
+				"x-small": "1",
 				"small": "1.2",
 				"medium": "1.4",
 				"normal": "1.6",
@@ -153,6 +153,22 @@
 							"src": [
 								"file:./build/fonts/archivo-narrow/ArchivoNarrow-Italic-VariableFont_wght.ttf"
 							]
+						},
+						{
+							"fontFamily": "Archivo Narrow",
+							"fontStyle": "normal",
+							"fontWeight": "400 700",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+00A9",
+							"src": [ "file:./build/fonts/archivo-narrow/archivo-narrow-copyright.woff" ]
+						},
+						{
+							"fontFamily": "Archivo Narrow",
+							"fontStyle": "italic",
+							"fontWeight": "400 700",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+00A9",
+							"src": [ "file:./build/fonts/archivo-narrow/archivo-narrow-italic-copyright.woff" ]
 						}
 					]
 				},
@@ -169,6 +185,14 @@
 							"src": [
 								"file:./build/fonts/league-gothic/LeagueGothic-Regular-VariableFont_wdth.ttf"
 							]
+						},
+						{
+							"fontFamily": "League Gothic",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+00A9",
+							"src": [ "file:./build/fonts/league-gothic/subscript-copyright.woff" ]
 						}
 					]
 				},
@@ -186,7 +210,7 @@
 				},
 				{
 					"slug": "small",
-					"size": "0.8rem",
+					"size": "0.875rem",
 					"name": "Small"
 				},
 				{
@@ -219,10 +243,10 @@
 				},
 				{
 					"slug": "x-large",
-					"size": "3rem",
+					"size": "2.25rem",
 					"fluid": {
-						"min": "2.5rem",
-						"max": "3rem"
+						"min": "1.75rem",
+						"max": "2.25rem"
 					},
 					"name": "X-Large"
 				},
@@ -387,6 +411,12 @@
 						"right": "var:preset|spacing|50",
 						"bottom": "var:preset|spacing|50",
 						"left": "var:preset|spacing|50"
+					},
+					"margin": {
+						"top": "var:preset|spacing|30",
+						"right": "var:preset|spacing|0",
+						"bottom": "var:preset|spacing|30",
+						"left": "var:preset|spacing|0"
 					}
 				},
 				"typography": {
@@ -426,8 +456,12 @@
 			"woocommerce/product-price": {
 				"typography": {
 					"fontFamily": "var:preset|font-family|heading",
-					"fontSize": "var:preset|font-size|large",
 					"lineHeight": "var:custom|line-height|x-small"
+				}
+			},
+			"woocommerce/breadcrumbs": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|normal"
 				}
 			}
 		}
@@ -437,6 +471,11 @@
 			"area": "header",
 			"name": "header",
 			"title": "Header"
+		},
+		{
+			"area": "header",
+			"name": "navigation-overlay",
+			"title": "Navigation Overlay"
 		},
 		{
 			"area": "footer",

@@ -1,35 +1,35 @@
 @use '../config' as *;
 
-/* Home: featured product
------------------------------------------------------------------- */
+// /* Home: featured product
+// ------------------------------------------------------------------ */
 
-.front-page .wp-block-cover {
-	color: color( 'contrast' );
+// .front-page .wp-block-cover {
+// 	color: color( 'contrast' );
 
-	/* Lets the page's concrete show in place of the cover's own overlay. */
-	.wp-block-cover__background,
-	.wp-block-cover__image-background {
-		display: none;
-	}
+// 	/* Lets the page's concrete show in place of the cover's own overlay. */
+// 	.wp-block-cover__background,
+// 	.wp-block-cover__image-background {
+// 		display: none;
+// 	}
 
-	.wp-block-post-title {
-		font-size: font-size( 'xxx-large' );
-		line-height: line-height( 'x-small' );
-	}
+// 	.wp-block-post-title {
+// 		font-size: font-size( 'xxx-large' );
+// 		line-height: line-height( 'x-small' );
+// 	}
 
-	.wp-block-columns {
-		align-items: center;
-	}
+// 	.wp-block-columns {
+// 		align-items: center;
+// 	}
 
-	.wc-block-components-product-price {
-		font-size: font-size( 'xx-large' );
-	}
+// 	.wc-block-components-product-price {
+// 		font-size: font-size( 'xx-large' );
+// 	}
 
-	.wp-block-buttons {
-		justify-content: flex-start;
-	}
+// 	.wp-block-buttons {
+// 		justify-content: flex-start;
+// 	}
 
-	~ .wp-block-separator {
-		display: none;
-	}
-}
+// 	~ .wp-block-separator {
+// 		display: none;
+// 	}
+// }

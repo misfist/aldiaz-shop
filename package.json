@@ -13,7 +13,7 @@
 	"devDependencies": {
 		"@wordpress/scripts": "^30.0.0",
 		"sass": "sass@>=1.33.0",
-		"wp-block-sass-utilities": "git+ssh://git@github.com/misfist/wp-block-sass-utilities.git#semver:^0.2.2"
+		"wp-block-sass-utilities": "git+ssh://git@github.com/misfist/wp-block-sass-utilities.git#semver:^0.3.3"
 	},
 	"dependencies": {}
 }

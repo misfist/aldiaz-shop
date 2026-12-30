@@ -71,6 +71,7 @@
 	.comment_container .description {
 		margin: 0;
 		padding: 0 !important;
+		border: none !important;
 	}
 
 	.commentlist {
@@ -81,7 +82,14 @@
 		flex-direction: column;
 	}
 
-	p:empty {
-		display: none;
+	p {
+		&:empty {
+			display: none;
+		}
+
+		&:has( cite ) {
+			margin-bottom: 0 !important;
+		}
 	}
+
 }

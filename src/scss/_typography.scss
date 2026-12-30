@@ -1,5 +1,6 @@
 @use 'config' as *;
 
+
 /* Base */
 
 body {
@@ -29,7 +30,7 @@ h5,
 h6 {
 	clear: both;
 	font-family: font('heading');
-	line-height: line-height('small');
+	line-height: line-height('x-small');
 	text-wrap: balance;
 }
 

@@ -8,6 +8,18 @@
  */
 ?>
 
+<!-- wp:woocommerce/product-filters {"align":"wide"} -->
+<div class="wp-block-woocommerce-product-filters alignwide wc-block-product-filters">
+    <!-- wp:woocommerce/product-filter-taxonomy {"displayStyle":"woocommerce/product-filter-chips"} -->
+    <div class="wp-block-woocommerce-product-filter-taxonomy">
+        <!-- wp:woocommerce/product-filter-chips -->
+        <div class="wp-block-woocommerce-product-filter-chips wc-block-product-filter-chips"></div>
+        <!-- /wp:woocommerce/product-filter-chips -->
+    </div>
+    <!-- /wp:woocommerce/product-filter-taxonomy -->
+</div>
+<!-- /wp:woocommerce/product-filters -->
+
 <!-- wp:woocommerce/product-collection {
     "queryId": 0,
     "query": {
