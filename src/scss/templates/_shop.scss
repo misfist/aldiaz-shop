@@ -40,93 +40,32 @@
 	}
 }
 
+.wc-block-product {
+	&:has( .wcvendors_sold_by_in_loop ) {
+		.card-header {
+			order: 1;
+		}
 
-/* Cart and checkout tables
------------------------------------------------------------------- */
+		.card-body {
+			order: 2;
+		}
 
-.woocommerce-cart-form .shop_table {
-	border: 0;
-	border-collapse: collapse;
+		.card-actions {
+			order: 4;
+		}
 
-	thead th {
-		border-bottom: custom( 'border-width', 'thick' ) solid color( 'contrast' );
-		font-family: font( 'heading' );
-		font-size: font-size( 'large' );
-		font-weight: 400;
-		line-height: line-height( 'x-small' );
-		text-transform: uppercase;
-	}
-
-	.cart_item > * {
-		border-bottom: custom( 'border-width', 'medium' ) solid color( 'contrast' );
-	}
-
-	.product-name a {
-		font-weight: 700;
-	}
-
-	.product-remove .remove {
-		background-color: transparent;
-		border: 0;
-		color: color( 'contrast' );
-	}
-}
-
-/* "Your order" sits outside the review table, so their parent is the panel. */
-.cart_totals,
-form.checkout > :has(> .woocommerce-checkout-review-order) {
-	background-color: color( 'contrast' );
-	color: color( 'white' );
-	padding: spacing( 50 );
-
-	:focus-visible {
-		outline-color: color( 'white' );
-	}
-
-	.shop_table,
-	.woocommerce-checkout-payment {
-		background-color: transparent;
-		border: 0;
-		border-collapse: collapse;
-		color: inherit;
-	}
-
-	.shop_table th,
-	.shop_table td {
-		border: 0;
-		border-bottom: custom( 'border-width', 'thin' ) solid color( 'accent-3' );
-		padding-inline: 0;
-	}
-
-	.shop_table .order-total th,
-	.shop_table .order-total td {
-		border-bottom: 0;
-		font-family: font( 'heading' );
-		font-size: font-size( 'x-large' );
-		font-weight: 400;
-		line-height: line-height( 'x-small' );
-		text-transform: uppercase;
-	}
-
-	.payment_box {
-		background-color: transparent;
-		color: color( 'accent-5' );
-
-		&::before {
-			display: none;
+		.wcvendors_sold_by_in_loop {
+			order: 3;
+			margin-inline: auto;
+			font-size: font-size( 'small' );
 		}
 	}
 
-	.wp-element-button {
-		width: 100%;
+	&:where( [class*='vendor-aldiazshop'] ) {
+		.wcvendors_sold_by_in_loop {
+			display: none;
+		}
 	}
 }
 
-.woocommerce-checkout form.checkout {
-	align-items: start;
-
-	> .woocommerce-NoticeGroup {
-		grid-column: 1 / -1;
-	}
-}
 

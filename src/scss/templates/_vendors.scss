@@ -1,0 +1,57 @@
+@use '../config' as *;
+
+.page-vendors {
+    .wcv_vendorslist {
+        @include no-bullets;
+        
+        .vendor_list {
+            @include card;
+            background-color: color( 'contrast' );
+            color: color( 'white' );
+        }
+
+        .vendor_list--shop-name {
+            @include card-title;
+            margin-block: 0;
+            justify-content: center;
+        }
+
+        .vendor_list_info {
+            @include card-body;
+            gap: 0;
+        }
+
+        .vendors_list--shop-link {
+            @include button-outline;
+            font-family: font( 'heading' );
+            text-transform: uppercase;
+        }
+    }
+
+    .wcv-vendor-list-filter {
+        form  {
+            input[type="text"] {
+                padding: spacing(20, 0.5rem) spacing(30, 1rem);
+            }
+        }
+
+        .wcv-vendor-list-search {
+            flex: 1 0 100%;
+        }
+
+        .wcv-button {
+            font-family: font( 'heading' );
+            text-transform: uppercase;
+        }
+
+        .wcv-vendor-list-switch {
+            display: none;
+        }
+    }
+}
+
+.vendor-shop {
+    .wcvendors_sold_by_in_loop {
+        display: none;
+    }
+}

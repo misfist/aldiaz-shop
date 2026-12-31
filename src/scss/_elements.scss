@@ -70,31 +70,20 @@ ol {
 	}
 }
 
+/* Button
+------------------------------------------------------------------ */
+.button,
+.button-outline {
+	font-family: font( 'heading' );
+	text-transform: uppercase;
+}
+
 /* Text color for each background color in the palette. */
 
 @include background-classes;
 
-
 /* Notices
 ------------------------------------------------------------------ */
-
-// .wc-block-components-notice-banner {
-// 	background-color: color( 'contrast' );
-// 	border: 0;
-// 	border-radius: 0;
-// 	color: color( 'white' );
-// 	font-size: font-size( 'larger' );
-
-// 	> .wc-block-components-notice-banner__content .wc-forward {
-// 		color: color( 'white' );
-// 		opacity: 1;
-// 	}
-
-// 	&.is-error {
-// 		background-color: color( 'accent-1' );
-// 	}
-// }
-
 
 /* [class] makes this outrank WooCommerce's colors for .is-success, .is-info and .is-warning. */
 .wc-block-components-notice-banner,

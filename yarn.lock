@@ -10946,9 +10946,9 @@ word-wrap@^1.2.5:
   resolved "https://registry.yarnpkg.com/word-wrap/-/word-wrap-1.2.5.tgz#d2c45c6dd4fbce621a66f136cbe328afd0410b34"
   integrity sha512-BN22B5eaMMI9UMtjrGd5g5eCYPpCPDUy0FJXbYsaT5zYxjFOckS53SQDE3pWkVoWpHXVb3BrYcEN4Twa55B5cA==
 
-"wp-block-sass-utilities@git+ssh://git@github.com/misfist/wp-block-sass-utilities.git#semver:^0.3.3":
-  version "0.3.3"
-  resolved "git+ssh://git@github.com/misfist/wp-block-sass-utilities.git#6b3cc914add8baa8b003fec7e168cb12a9c5f2eb"
+"wp-block-sass-utilities@git+ssh://git@github.com/misfist/wp-block-sass-utilities.git#semver:>=0.4.0":
+  version "0.4.4"
+  resolved "git+ssh://git@github.com/misfist/wp-block-sass-utilities.git#01200466aac8d16babb59e11a43b237ff3a4bcb4"
 
 wrap-ansi@^7.0.0:
   version "7.0.0"

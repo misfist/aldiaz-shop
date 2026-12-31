@@ -21,6 +21,9 @@
 				"medium": "2px",
 				"thick": "6px"
 			},
+			"border-radius": {
+				"pill": "var( --wp--preset--border-radius--x-large )"
+			},
 			"control": {
 				"height": "3.5rem"
 			}
@@ -242,31 +245,54 @@
 					"name": "Large"
 				},
 				{
+					"name": "X-Large",
 					"slug": "x-large",
 					"size": "2.25rem",
 					"fluid": {
-						"min": "1.75rem",
-						"max": "2.25rem"
-					},
+						 "min": "1.75rem", 
+						 "max": "2.25rem"
+					}
+				},
+				{
+	"name": "XX-Large",
+	"slug": "xx-large",
+	"size": "3.75rem",
+	"fluid": { "min": "2.5rem", "max": "3.75rem" }
+},
+{
+	"name": "XXX-Large",
+	"slug": "xxx-large",
+	"size": "6.5rem",
+	"fluid": { "min": "3.75rem", "max": "6.5rem" }
+}
+			]
+		},
+		"border": {
+			"radiusSizes": [
+				{
+					"slug": "none",
+					"size": "0",
+					"name": "None"
+				},
+				{
+					"slug": "small",
+					"size": "0.125rem",
+					"name": "Small"
+				},
+				{
+					"slug": "medium",
+					"size": "0.25rem",
+					"name": "Medium"
+				},
+				{
+					"slug": "large",
+					"size": "0.5rem",
+					"name": "Large"
+				},
+				{
+					"slug": "x-large",
+					"size": "9999px",
 					"name": "X-Large"
-				},
-				{
-					"slug": "xx-large",
-					"size": "6.5rem",
-					"fluid": {
-						"min": "3.75rem",
-						"max": "6.5rem"
-					},
-					"name": "XX-Large"
-				},
-				{
-					"slug": "xxx-large",
-					"size": "11.25rem",
-					"fluid": {
-						"min": "5.25rem",
-						"max": "11.25rem"
-					},
-					"name": "XXX-Large"
 				}
 			]
 		}

@@ -8,9 +8,15 @@
 		font-size: font-size( 'xx-large' );
 	}
 
-	.woocommerce-product-gallery__trigger {
-		background-color: color( 'white' );
-		border-radius: 0;
+	.woocommerce-product-gallery {
+		&__trigger {
+			background-color: color( 'white' );
+			border-radius: 0;
+		}
+
+		.wp-post-image {
+			background-color: color( 'accent-6' );
+		}
 	}
 
 	.flex-control-thumbs .flex-active {
@@ -57,6 +63,39 @@
 			}
 		}
 	}
+
+	.out-of-stock {
+		color: color( 'accent-1' );
+		text-transform: uppercase;
+	}
+
+	.wp-block-woocommerce-product-meta {
+		font-size: font-size( 'small' );
+	}
+
+	.wcvendors_sold_by {
+		font-size: font-size( 'small' );
+	}
+}
+
+html body .wp-block-woocommerce-product-details {
+
+	&.is-style-minimal {
+		 ul.tabs.wc-tabs {
+			display: flex;
+			
+			li.active {
+				background-color: color( 'contrast' ) !important;
+				color: color( 'base' );
+				border-color: color( 'contrast' );
+			}
+		 }
+
+			h2 { 
+				margin-block: spacing( '50' );
+			}
+
+	}
 }
 
 .woocommerce-Reviews {
@@ -92,4 +131,10 @@
 		}
 	}
 
+}
+
+:where( [class*='vendor-aldiazshop'] ) {
+	.wcvendors_sold_by {
+		display: none;
+	}
 }

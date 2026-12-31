@@ -13,10 +13,21 @@
 @forward 'wp-block-sass-utilities/components/button' with (
     $button-background-color: color('accent-1'),
 	$button-color: color('white'),
-	$button-radius: 0
+	$button-radius: 0,
+	$button-border-color-outline: color('white'),
+	$button-color-outline: color('white')
 );
 
 @forward 'wp-block-sass-utilities/components/card' with (
     $card-radius: 0,
 	$card-spacing-title: 0
+);
+
+@forward 'wp-block-sass-utilities/components/list';
+
+@forward 'wp-block-sass-utilities/components/icon';
+
+@forward 'wp-block-sass-utilities/components/form' with (
+    $form-radius-field: radius( 'none', 0 ),
+	$form-choice-color: color( 'accent-1' )
 );

@@ -18,3 +18,9 @@ a {
 		text-decoration: none;
 	}
 }
+
+.wp-block-navigation {
+	ul > li {
+		margin-block: 0;
+	}
+}
