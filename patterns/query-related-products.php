@@ -87,12 +87,6 @@
             <!-- /wp:group -->
         <!-- /wp:woocommerce/product-template -->
 
-        <!-- wp:query-no-results -->
-            <!-- wp:pattern {"slug":"aldiaz-shop/query-no-results"} /-->
-        <!-- /wp:query-no-results -->
-
-        <!-- wp:pattern {"slug":"aldiaz-shop/pagination"} /-->
-
     </div>
     <!-- /wp:woocommerce/product-collection -->
 </secion>

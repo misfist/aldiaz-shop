@@ -20,7 +20,8 @@
 
 @forward 'wp-block-sass-utilities/components/card' with (
     $card-radius: 0,
-	$card-spacing-title: 0
+	$card-spacing-title: 0,
+	$card-border-width: 0 
 );
 
 @forward 'wp-block-sass-utilities/components/list';

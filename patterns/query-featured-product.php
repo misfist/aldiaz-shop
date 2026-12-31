@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: Shop
+ * Title: Featured Product
  * Slug: aldiaz-shop/query-featured-product
  * Categories: aldiaz-shop, woocommerce
  * Keywords: shop, product, featured
@@ -31,6 +31,7 @@
         },
         "parents": [],
         "format": [],
+        "align": "wide",
         "excludeCurrent": null
     },
     "metadata": {
@@ -38,7 +39,7 @@
     },
     "className": "wc-block-featured-product"
 } -->
-<div class="wp-block-query wc-block-featured-product">
+<div class="wp-block-query wc-block-featured-product alignwide">
     <!-- wp:post-template {"className":"featured-products"} -->
         <!-- wp:post-title {"isLink":true,"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|0","top":"var:preset|spacing|0"}}},"fontSize":"xxx-large","__woocommerceNamespace":"woocommerce/product-title"} /-->
 
@@ -51,7 +52,7 @@
 
             <!-- wp:column {"width":"66.66%"} -->
             <div class="wp-block-column" style="flex-basis:66.66%">
-                <!-- wp:woocommerce/product-summary {"showDescriptionIfEmpty":true,"summaryLength":80} /-->
+                <!-- wp:woocommerce/product-summary {"showDescriptionIfEmpty":true,"summaryLength":80,"style":{"css":"padding-block: clamp( 0rem, ( 100vw - 48.875rem ) * 0.1, 1rem );"}} /-->
 
                 <!-- wp:woocommerce/product-price {"fontSize":"xx-large","style":{"spacing":{"padding":{"bottom":"16px"}}}} /-->
 

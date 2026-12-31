@@ -1,71 +1,13 @@
 @use 'sass:map';
 @use '../config' as *;
 
-.wc-block-product-template:not( .featured-products, .product_visibility-featured ) {
-	margin-left: 0;
-
-	.wc-block-product {
-		margin-top: 0;
-	}
-
-	.wp-block-woocommerce-product-price {
-		margin-top: 0;
-		color: color( 'base' );
-	}
-
-	.card-header {
-		background-color: color( 'white' );
-	}
-
-	.wp-block-post-title {
-		a {
-			&:hover,
-			&:focus {
-				color: color( 'base' );
-			}
-		}
-	}
-
-	.wp-element-button:not( .add_to_cart_button ) {
-		border: 2px solid color( 'base' );
-		color: color( 'white' );
-		background-color: color( 'contrast' );
-
-		&:hover,
-		&:focus {
-			background-color: color( 'white' );
-			color: color( 'contrast' );
-			border-color: color( 'white' );
-		}
-	}
+.wc-block-product-filters + .wp-block-woocommerce-product-collection {
+    margin-top: spacing( '40' );
 }
 
-.wc-block-product {
-	&:has( .wcvendors_sold_by_in_loop ) {
-		.card-header {
-			order: 1;
-		}
+.wc-block-product-filter-chips__item[aria-checked='true']::after {
+	@include icon( $icon-close );
 
-		.card-body {
-			order: 2;
-		}
-
-		.card-actions {
-			order: 4;
-		}
-
-		.wcvendors_sold_by_in_loop {
-			order: 3;
-			margin-inline: auto;
-			font-size: font-size( 'small' );
-		}
-	}
-
-	&:where( [class*='vendor-aldiazshop'] ) {
-		.wcvendors_sold_by_in_loop {
-			display: none;
-		}
-	}
+	content: '';
+	margin-inline-start: spacing( 20 );
 }
-
-

@@ -45,6 +45,8 @@ ol {
 .card {
 	@include card;
 
+	box-shadow: preset( 'shadow', 'card' );
+
 	background-color: color( 'contrast' );
 	color: color( 'white' );
 

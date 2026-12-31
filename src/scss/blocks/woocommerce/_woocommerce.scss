@@ -1,1 +1,4 @@
-@forward "featured-product";
+@use '../../config' as *;
+
+@forward 'featured-product';
+@forward 'product-collection';

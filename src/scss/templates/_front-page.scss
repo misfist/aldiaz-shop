@@ -3,33 +3,22 @@
 // /* Home: featured product
 // ------------------------------------------------------------------ */
 
-// .front-page .wp-block-cover {
-// 	color: color( 'contrast' );
+.product-collection-section-header {
+    > .has-background {
+        padding-block: 3rem 8rem;
+        color: color( 'white' );
+    }
 
-// 	/* Lets the page's concrete show in place of the cover's own overlay. */
-// 	.wp-block-cover__background,
-// 	.wp-block-cover__image-background {
-// 		display: none;
-// 	}
+    a {
+        text-decoration-color: color( 'accent-1' );
+        color: color( 'white' );
 
-// 	.wp-block-post-title {
-// 		font-size: font-size( 'xxx-large' );
-// 		line-height: line-height( 'x-small' );
-// 	}
+        &:hover {
+            color: color( 'base' );
+        }
+    }
+}
 
-// 	.wp-block-columns {
-// 		align-items: center;
-// 	}
-
-// 	.wc-block-components-product-price {
-// 		font-size: font-size( 'xx-large' );
-// 	}
-
-// 	.wp-block-buttons {
-// 		justify-content: flex-start;
-// 	}
-
-// 	~ .wp-block-separator {
-// 		display: none;
-// 	}
-// }
+.product-collection-section-header + .wp-block-woocommerce-product-collection {
+    margin-top: -6rem;
+}

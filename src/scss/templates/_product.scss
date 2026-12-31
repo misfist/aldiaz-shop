@@ -17,6 +17,10 @@
 		.wp-post-image {
 			background-color: color( 'accent-6' );
 		}
+
+		.woocommerce-product-gallery__wrapper {
+			box-shadow: preset( 'shadow', 'card' );
+		}
 	}
 
 	.flex-control-thumbs .flex-active {
@@ -131,6 +135,12 @@ html body .wp-block-woocommerce-product-details {
 		}
 	}
 
+}
+
+.related-products {
+	.wp-block-heading + .wp-block-woocommerce-product-collection {
+		margin-top: spacing( '40' );
+	}
 }
 
 :where( [class*='vendor-aldiazshop'] ) {
