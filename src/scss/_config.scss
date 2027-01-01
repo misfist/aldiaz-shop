@@ -32,3 +32,5 @@
     $form-radius-field: radius( 'none', 0 ),
 	$form-choice-color: color( 'accent-1' )
 );
+
+@forward 'wp-block-sass-utilities/components/select2';

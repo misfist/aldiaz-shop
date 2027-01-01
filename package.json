@@ -1,6 +1,6 @@
 {
 	"name": "aldiaz-shop",
-	"version": "0.1.5",
+	"version": "0.1.6",
 	"description": "A starter block theme",
 	"license": "GPL-2.0-or-later",
 	"scripts": {
@@ -13,7 +13,7 @@
 	"devDependencies": {
 		"@wordpress/scripts": "^30.0.0",
 		"sass": "sass@>=1.33.0",
-		"wp-block-sass-utilities": "git+ssh://git@github.com/misfist/wp-block-sass-utilities.git#semver:>=0.4.0"
+		"wp-block-sass-utilities": "git+ssh://git@github.com/misfist/wp-block-sass-utilities.git#semver:>=0.5.0"
 	},
 	"dependencies": {}
 }
