@@ -80,6 +80,16 @@
 	.wcvendors_sold_by {
 		font-size: font-size( 'small' );
 	}
+
+	.variations {
+		.label,
+		.value,
+		.label label {
+			display: inline-flex;
+			align-items: center;
+			margin: 0;
+		}
+	}
 }
 
 html body .wp-block-woocommerce-product-details {
