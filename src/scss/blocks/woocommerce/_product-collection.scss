@@ -93,7 +93,7 @@
 		}
 	}
 
-	&:where( [class*='vendor-aldiazshop'] ) {
+	&:where( :not( [class*='vendor-'] ) ) {
 		.wcvendors_sold_by_in_loop {
 			display: none;
 		}
