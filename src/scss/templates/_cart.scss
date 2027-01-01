@@ -6,6 +6,14 @@
     text-transform: uppercase;
 }
 
+.woocommerce,
+.wp-block-woocommerce-cart,
+.wc-block-checkout {
+    .wc-block-components-quantity-selector {
+        background-color: color( 'white' );
+    }
+}
+
 /* Cart
 ------------------------------------------------------------------ */
 .wp-block-woocommerce-cart {
