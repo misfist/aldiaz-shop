@@ -113,3 +113,68 @@ function label_free_rates( array $rates ): array {
 	return $rates;
 }
 add_filter( 'woocommerce_package_rates', __NAMESPACE__ . '\label_free_rates' );
+
+/**
+ * Add the author's slug to the post classes of a product.
+ *
+ * The author of a product is its vendor.
+ *
+ * @since 0.1.4
+ *
+ * @param string[] $classes Classes for the post element.
+ * @param string[] $class   Additional classes passed to get_post_class().
+ * @param int      $post_id Post ID.
+ *
+ * @return string[] Post classes.
+ */
+function add_vendor_slug_post_class( array $classes, array $class, int $post_id ): array {
+	$post_type    = 'product';
+	$class_prefix = 'vendor-';
+
+	if ( $post_type !== get_post_type( $post_id ) ) {
+		return $classes;
+	}
+
+	$author_id = (int) get_post_field( 'post_author', $post_id );
+	$shop_slug = get_the_author_meta( 'pv_shop_slug', $author_id );
+
+	if ( '' === $shop_slug ) {
+		return $classes;
+	}
+
+	$classes[] = $class_prefix . sanitize_html_class( $shop_slug );
+
+	return $classes;
+}
+add_filter( 'post_class', __NAMESPACE__ . '\add_vendor_slug_post_class', 10, 3 );
+
+/**
+ * Unhook the plugin's loop "Sold By" for products whose author is not a vendor.
+ *
+ * Runs before the plugin's callback for each product in the loop. The
+ * callback is removed first, then added back only for a vendor's product, so
+ * one product does not change the next.
+ *
+ * @since 0.1.5
+ *
+ * @return void
+ */
+function toggle_loop_sold_by(): void {
+	$hook       = 'woocommerce_after_shop_loop_item';
+	$callback   = array( 'WCV_Vendor_Shop', 'template_loop_sold_by' );
+	$priority   = 9;
+	$option_key = 'wcvendors_display_label_sold_by_enable';
+
+	if ( 'yes' !== get_option( $option_key, 'no' ) ) {
+		return;
+	}
+
+	remove_action( $hook, $callback, $priority );
+
+	$vendor_id = (int) get_post_field( 'post_author', get_the_ID() );
+
+	if ( class_exists( '\WCV_Vendors' ) && \WCV_Vendors::is_vendor( $vendor_id ) ) {
+		add_action( $hook, $callback, $priority );
+	}
+}
+add_action( 'woocommerce_after_shop_loop_item', __NAMESPACE__ . '\toggle_loop_sold_by', 1 );

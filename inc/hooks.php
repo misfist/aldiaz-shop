@@ -89,37 +89,3 @@ function post_classes( $classes, $class, $post_id ): array {
 	return $classes;
 }
 add_filter( 'post_class', __NAMESPACE__ . '\post_classes', 10, 3 );
-
-/**
- * Add the author's slug to the post classes of a product.
- *
- * The author of a product is its vendor.
- *
- * @since 0.1.4
- *
- * @param string[] $classes Classes for the post element.
- * @param string[] $class   Additional classes passed to get_post_class().
- * @param int      $post_id Post ID.
- *
- * @return string[] Post classes.
- */
-function add_vendor_slug_post_class( array $classes, array $class, int $post_id ): array {
-	$post_type    = 'product';
-	$class_prefix = 'vendor-';
-
-	if ( $post_type !== get_post_type( $post_id ) ) {
-		return $classes;
-	}
-
-	$author_id   = (int) get_post_field( 'post_author', $post_id );
-	$author_slug = get_the_author_meta( 'user_nicename', $author_id );
-
-	if ( '' === $author_slug ) {
-		return $classes;
-	}
-
-	$classes[] = $class_prefix . sanitize_html_class( $author_slug );
-
-	return $classes;
-}
-add_filter( 'post_class', __NAMESPACE__ . '\add_vendor_slug_post_class', 10, 3 );
