@@ -77,19 +77,19 @@
 .wc-block-product {
 	&:has( .wcvendors_sold_by_in_loop ) {
 		.card-header {
-			order: 1;
+			order: 0;
 		}
 
 		.card-body {
-			order: 2;
+			order: 1;
 		}
 
 		.card-actions {
-			order: 4;
+			order: 3;
 		}
 
 		.wcvendors_sold_by_in_loop {
-			order: 3;
+			order: 2;
 		}
 	}
 
