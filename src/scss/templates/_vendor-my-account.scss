@@ -1,0 +1,191 @@
+@use '../config' as *;
+
+/* My Account (WooCommerce)
+------------------------------------------------------------------ */
+
+.woocommerce-account .woocommerce {
+	--sheet-padding: #{ spacing( 50 ) };
+
+	background-color: color( 'white' );
+	box-shadow: preset( 'shadow', 'card' );
+	display: flow-root;
+	padding: var( --sheet-padding );
+
+	/* Menu: the black strip across the top of the sheet
+	-------------------------------------------------------------- */
+
+	.woocommerce-MyAccount-navigation {
+		background-color: color( 'contrast' );
+		float: none;
+		margin: calc( -1 * var( --sheet-padding ) ) calc( -1 * var( --sheet-padding ) ) spacing( 50 );
+		padding: spacing( 20 ) spacing( 30 ) 0;
+		width: auto;
+
+		ul {
+			display: flex;
+			flex-wrap: wrap;
+			list-style: none;
+			margin: 0;
+			padding: 0;
+		}
+
+		.woocommerce-MyAccount-navigation-link {
+			margin: 0;
+			padding: 0;
+
+			a {
+				color: color( 'white' );
+				display: block;
+				font-family: font( 'heading' );
+				font-size: font-size( 'large' );
+				line-height: line-height( 'small' );
+				padding: spacing( 20 ) spacing( 30 );
+				text-decoration: none;
+				text-transform: uppercase;
+			}
+
+			a:hover,
+			a:focus-visible {
+				background-color: color( 'accent-1' );
+			}
+
+			/* White, so the current tab runs into the page below it. */
+			&.is-active a {
+				background-color: color( 'white' );
+				color: color( 'contrast' );
+			}
+		}
+
+		/* WC Vendors' icon, which needs a font that isn't loaded. */
+		.woocommerce-MyAccount-navigation-link--vendor-dashboard,
+		.woocommerce-MyAccount-navigation-link--vendor-dashboard a {
+			&::before {
+				content: none;
+			}
+		}
+	}
+
+	.woocommerce-MyAccount-content {
+		float: none;
+		width: auto;
+
+		> :last-child {
+			margin-block-end: 0;
+		}
+	}
+
+	/* Orders and downloads
+	-------------------------------------------------------------- */
+
+	.shop_table {
+		border: 0;
+		border-collapse: collapse;
+		border-radius: preset( 'border-radius', 'none' );
+		width: 100%;
+
+		th,
+		td {
+			border: 0;
+			padding: spacing( 30 ) spacing( 30 ) spacing( 30 ) 0;
+			text-align: start;
+			vertical-align: middle;
+		}
+
+		thead th {
+			font-family: font( 'heading' );
+			font-size: font-size( 'larger' );
+			font-weight: 400;
+			text-transform: uppercase;
+		}
+
+		tr {
+			border-bottom: custom( 'border-width', 'medium' ) solid color( 'contrast' );
+		}
+	}
+
+	.button {
+		display: inline-block;
+	}
+
+	/* Addresses
+	-------------------------------------------------------------- */
+
+	.woocommerce-Addresses {
+		@include auto-grid( $columns: 2, $min-col: 18rem, $gap: spacing( 50 ) );
+
+		margin-block-start: spacing( 50 );
+
+		/* WooCommerce's clearfix, which would take up grid cells. */
+		&::before,
+		&::after {
+			content: none;
+		}
+
+		.woocommerce-Address {
+			float: none;
+			width: auto;
+		}
+
+		.woocommerce-Address-title {
+			align-items: baseline;
+			border-bottom: custom( 'border-width', 'medium' ) solid color( 'contrast' );
+			display: flex;
+			flex-wrap: wrap;
+			gap: spacing( 10 ) spacing( 30 );
+			justify-content: space-between;
+			margin-block-end: spacing( 30 );
+			padding-block-end: spacing( 20 );
+
+			&::before,
+			&::after {
+				content: none;
+			}
+
+			h2 {
+				margin: 0;
+			}
+
+			.edit {
+				float: none;
+			}
+		}
+	}
+
+	address {
+		font-style: normal;
+	}
+
+	/* Account details
+	-------------------------------------------------------------- */
+
+	fieldset {
+		border: 0;
+		margin: spacing( 50 ) 0 0;
+		padding: 0;
+	}
+
+	legend {
+		font-family: font( 'heading' );
+		font-size: font-size( 'x-large' );
+		line-height: line-height( 'x-small' );
+		margin-block-end: spacing( 30 );
+		padding: 0;
+		text-transform: uppercase;
+	}
+
+	#account_display_name_description {
+		font-size: font-size( 'normal' );
+	}
+
+	/* Login, register and lost password
+	-------------------------------------------------------------- */
+
+	form.login,
+	form.register,
+	form.lost_reset_password {
+		border: 0;
+		border-radius: preset( 'border-radius', 'none' );
+		margin: 0;
+		padding: 0;
+	}
+}

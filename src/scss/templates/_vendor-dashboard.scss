@@ -1,0 +1,813 @@
+@use '../config' as *;
+
+/* Vendor dashboard (WC Vendors)
+   Colors, borders and type only. Layout and breakpoints stay with the plugin.
+   !important appears only where the plugin uses it on the same property.
+------------------------------------------------------------------ */
+
+.wcvendors-pro-dashboard-wrapper {
+	--sheet-padding: #{ spacing( 50 ) };
+
+	background-color: color( 'white' );
+	box-shadow: preset( 'shadow', 'card' );
+	padding: var( --sheet-padding );
+}
+
+/* The classes are doubled to outrank the plugin's own rules. */
+.wcvendors-pro-dashboard-wrapper.wcvendors-pro-dashboard-wrapper .wcv-grid.wcv-grid {
+	color: color( 'contrast' );
+	font-family: font( 'body' );
+
+	h2,
+	h3,
+	h4,
+	h5,
+	.wcv-heading,
+	.wcv-sub-heading {
+		color: color( 'contrast' );
+		font-family: font( 'heading' );
+		font-weight: 400 !important;
+		line-height: line-height( 'x-small' );
+		text-transform: uppercase;
+	}
+
+	.wcv-tab-page-heading {
+		font-size: font-size( 'x-large' );
+	}
+
+	a,
+	.text-blue {
+		color: color( 'contrast' );
+	}
+
+	a:hover {
+		color: color( 'accent-1' );
+	}
+
+	/* Menu: the black strip across the top of the sheet
+	-------------------------------------------------------------- */
+
+	.wcv-dashboard-nav-wrapper {
+		background-color: color( 'contrast' );
+		margin-block-start: calc( -1 * var( --sheet-padding ) );
+		margin-inline: calc( -1 * var( --sheet-padding ) );
+		padding: spacing( 20 ) spacing( 30 ) 0;
+
+		> * {
+			padding: 0;
+		}
+	}
+
+	.wcv-navigation {
+		background: none;
+		border-radius: preset( 'border-radius', 'none' );
+		box-shadow: none;
+		margin: 0;
+		padding: 0;
+
+		.wcv-dashboard-menu {
+			gap: 0;
+		}
+
+		.wcv-dashboard-menu .wcv-dashboard-nav-item,
+		.wcv-dashboard-menu .wcv-dashboard-nav-item .wcv-dashboard-nav-item-link {
+			border-radius: preset( 'border-radius', 'none' );
+		}
+
+		.wcv-dashboard-menu .wcv-dashboard-nav-item-link {
+			color: color( 'white' );
+			font-family: font( 'heading' );
+			font-size: font-size( 'large' );
+			font-weight: 400;
+			line-height: line-height( 'small' );
+			padding: spacing( 20 ) spacing( 30 );
+			text-transform: uppercase;
+		}
+
+		.wcv-dashboard-menu .wcv-dashboard-nav-item .wcv-dashboard-nav-item-link:hover {
+			background-color: color( 'accent-1' );
+		}
+
+		/* White, so the current tab runs into the page below it. */
+		.wcv-dashboard-menu .wcv-dashboard-nav-item.active .wcv-dashboard-nav-item-link {
+			background-color: color( 'white' );
+			color: color( 'contrast' );
+		}
+
+		.wcv-icon {
+			fill: currentColor;
+		}
+
+		/* Some icons are drawn in white, whatever the fill says. */
+		.active .wcv-icon {
+			filter: brightness( 0 );
+		}
+
+		/* The More button and its menu, when the tabs don't fit. */
+		#dashboard-menu-item-more-button,
+		.wcv-dashboard-menu.secondary {
+			background-color: color( 'contrast' );
+			border-radius: preset( 'border-radius', 'none' );
+		}
+
+		#dashboard-menu-item-more-button:hover {
+			background-color: color( 'accent-1' );
+		}
+	}
+
+	/* Buttons
+	-------------------------------------------------------------- */
+
+	.wcv-button,
+	.button {
+		background-color: color( 'accent-1' );
+		border: custom( 'border-width', 'medium' ) solid color( 'accent-1' );
+		border-radius: preset( 'border-radius', 'none' );
+		box-shadow: none;
+		color: color( 'white' );
+		font-family: font( 'heading' );
+		font-size: font-size( 'larger' ) !important;
+		font-weight: 400;
+		line-height: line-height( 'small' );
+		text-transform: uppercase;
+
+		&:hover,
+		&:focus {
+			background-color: color( 'contrast' );
+			border-color: color( 'contrast' );
+			color: color( 'white' );
+		}
+
+		.wcv-icon {
+			fill: currentColor;
+		}
+	}
+
+	.wcv-button-secondary,
+	.wcv-button-cancel,
+	.wcv-button-outline {
+		background-color: color( 'white' );
+		border-color: color( 'contrast' );
+		color: color( 'contrast' );
+	}
+
+	/* Buttons that are really links */
+	.wcv-button-link,
+	.wcv-button-link-secondary,
+	.wcv-button-link-danger,
+	.wcv-button-blue-underline {
+		&,
+		&:hover,
+		&:focus {
+			background: none !important;
+			border-color: transparent;
+			color: color( 'contrast' ) !important;
+			font-family: font( 'body' );
+			font-size: font-size( 'normal' ) !important;
+			font-weight: 700;
+			text-decoration: underline !important;
+			text-transform: none;
+		}
+
+		&:hover {
+			color: color( 'accent-1' ) !important;
+		}
+	}
+
+	.sale_schedule span,
+	.cancel_sale_schedule span {
+		border-color: currentColor;
+	}
+
+	/* Status filters
+	-------------------------------------------------------------- */
+
+	.quick-link-wrapper {
+		display: flex;
+		flex-wrap: wrap;
+		gap: spacing( 20 );
+	}
+
+	span.quick-link-btn:not( .wcv-empty-trash-action ) {
+		border: custom( 'border-width', 'medium' ) solid color( 'contrast' );
+		font-size: font-size( 'normal' );
+		font-weight: 700;
+		margin: 0;
+
+		/* The plugin's "|" separators */
+		&::after {
+			content: none;
+		}
+
+		a {
+			color: color( 'contrast' );
+			display: block;
+			padding: spacing( 10 ) spacing( 20 );
+		}
+
+		.wcv-ql-label,
+		.wcv-ql-count {
+			color: inherit;
+			font-weight: inherit;
+		}
+
+		&.active {
+			background-color: color( 'contrast' );
+		}
+
+		&:hover {
+			background-color: color( 'accent-1' );
+			border-color: color( 'accent-1' );
+		}
+
+		&.active a,
+		&:hover a {
+			color: color( 'white' );
+		}
+	}
+
+	/* Fields
+	-------------------------------------------------------------- */
+
+	/* The plugin's 60px, which it also sets through the product form's ID. */
+	.control-group,
+	#wcv-product-edit .control-group:not( td .control-group ) {
+		margin-block-end: spacing( 50 );
+	}
+
+	label {
+		color: color( 'contrast' );
+		font-size: font-size( 'normal' );
+		font-weight: 700;
+		text-transform: none;
+	}
+
+	input:not( [type='checkbox'], [type='radio'], [type='file'], [type='submit'], [type='button'], .select2-search__field ),
+	textarea,
+	select,
+	.wcv-select-container,
+	.wcv-search-box-wrapper,
+	.wcv-price-input-container,
+	.wcv-phone-input-wrapper,
+	.wcv-datepicker-wrapper,
+	.select2-selection {
+		background-color: color( 'white' );
+		border: custom( 'border-width', 'medium' ) solid color( 'contrast' );
+		border-radius: preset( 'border-radius', 'none' );
+		box-shadow: none;
+		color: color( 'contrast' );
+		font-family: font( 'body' );
+		font-size: font-size( 'normal' );
+
+		&:focus,
+		&:focus-within {
+			border-color: color( 'accent-1' );
+		}
+	}
+
+	/* The box around these already has the border. */
+	.wcv-search-box-wrapper,
+	.wcv-price-input-container,
+	.wcv-phone-input-wrapper,
+	.wcv-datepicker-wrapper {
+		input[type],
+		.select2-selection {
+			border: 0;
+		}
+	}
+
+	.select2-selection__rendered {
+		li {
+			margin-block: 0 !important;
+		}
+	}
+
+	.select2-selection--single {
+		align-items: center;
+		display: flex;
+
+		.select2-selection__rendered {
+			flex: 1;
+			height: auto;
+			line-height: line-height( 'normal' );
+		}
+
+		.select2-selection__arrow {
+			height: 100% !important;
+			top: 0;
+		}
+	}
+
+	// .select2-container--default .select2-selection--multiple .select2-selection__rendered li
+
+	/* Categories and tags. The look comes from the library's select2 component;
+	   this undoes the plugin's spacing, which outranks it. */
+	.select2-selection--multiple {
+		padding-block: 0;
+
+		.select2-selection__rendered {
+			min-height: custom( 'control', 'height' );
+			padding: spacing( 20 ) 0;
+		}
+
+		.select2-selection__rendered .select2-selection__choice,
+		.select2-selection__rendered .select2-search__field {
+			margin: 0;
+			padding-block: 0;
+		}
+	}
+
+	.select2-selection__rendered,
+	.wcv-select-placeholder,
+	.wcv-price-symbol {
+		color: color( 'contrast' );
+	}
+
+	.wcv-search-button {
+		align-self: stretch;
+		background-color: color( 'contrast' );
+		border-radius: preset( 'border-radius', 'none' );
+		color: color( 'white' );
+		font-family: font( 'heading' );
+		font-size: font-size( 'larger' );
+		font-weight: 400;
+		text-transform: uppercase;
+
+		&:hover,
+		&:focus {
+			background-color: color( 'accent-1' );
+			color: color( 'white' );
+		}
+
+		.wcv-icon {
+			fill: currentColor;
+		}
+	}
+
+	.wcv-select-list,
+	.select2-dropdown {
+		background-color: color( 'white' );
+		border: custom( 'border-width', 'medium' ) solid color( 'contrast' );
+		border-radius: preset( 'border-radius', 'none' );
+	}
+
+	.wcv-select-list .wcv-select-item {
+		color: color( 'contrast' );
+		font-size: font-size( 'normal' );
+
+		&.selected {
+			color: color( 'accent-1' );
+		}
+
+		&:hover {
+			background-color: color( 'contrast' );
+			color: color( 'white' );
+		}
+	}
+
+	.select2-selection__choice {
+		background-color: color( 'base' );
+		border-radius: preset( 'border-radius', 'none' );
+	}
+
+	.wcv-checkbox-container .checkmark {
+		border: custom( 'border-width', 'medium' ) solid color( 'contrast' );
+		border-radius: preset( 'border-radius', 'none' );
+	}
+
+	.wcv-checkbox-container input:checked + .checkmark,
+	.wcv-toggle .wcv-toggle-container input:checked + .slider {
+		background-color: color( 'contrast' );
+	}
+
+	input[type='checkbox'],
+	input[type='radio'] {
+		accent-color: color( 'contrast' );
+	}
+
+	/* Tables
+	-------------------------------------------------------------- */
+
+	.wcv-table,
+	.wcvendors-table,
+	.wcv-dashboard-table {
+		background: none;
+		border: 0;
+		border-collapse: collapse;
+
+		> thead,
+		> thead > tr > th,
+		> tbody > tr,
+		> tbody > tr > td {
+			background: none;
+			border: 0;
+		}
+
+		/* Without the plugin's grey block on phones, and with room for the title. */
+		> tbody > tr > td.tn {
+			background: none !important;
+			padding-inline: 0;
+		}
+
+		> thead > tr > th,
+		.wcv-table-col-label {
+			color: color( 'contrast' );
+			font-family: font( 'heading' );
+			font-size: font-size( 'larger' );
+			font-weight: 400;
+			text-transform: uppercase;
+		}
+
+		/* On the rows, so each product gets one line when the cells stack on phones. */
+		> thead > tr,
+		> tbody > tr {
+			border-bottom: custom( 'border-width', 'medium' ) solid color( 'contrast' );
+		}
+
+		> tbody > tr > td {
+			color: color( 'contrast' );
+			font-size: font-size( 'normal' );
+		}
+
+		> tbody > tr > td.price {
+			font-family: font( 'heading' );
+			font-size: font-size( 'large' );
+			font-weight: 400;
+		}
+	}
+
+	.wcv-table .wcv-product-title .wcv-product-title-text {
+		color: color( 'contrast' );
+		font-family: font( 'heading' );
+		font-size: font-size( 'large' );
+		font-weight: 400;
+		text-transform: uppercase;
+	}
+
+	.wcv-product-details-table {
+		&,
+		tbody tr th,
+		tbody tr td {
+			background: none;
+			border: 0;
+			color: color( 'contrast' );
+			font-size: font-size( 'normal' );
+		}
+
+		.wcv-product-cat,
+		.wcv-product-tag {
+			color: inherit;
+			font-size: inherit;
+		}
+	}
+
+	.row-actions .row-action-item {
+		a {
+			color: color( 'contrast' );
+			font-weight: 700;
+		}
+
+		.wcv-icon {
+			fill: color( 'contrast' );
+		}
+
+		&.danger a,
+		&:hover a {
+			color: color( 'accent-1' );
+		}
+
+		&.danger .wcv-icon,
+		&:hover .wcv-icon {
+			fill: color( 'accent-1' );
+		}
+	}
+
+	.page-numbers .page-numbers {
+		background: none;
+		border: custom( 'border-width', 'medium' ) solid color( 'contrast' );
+		border-radius: preset( 'border-radius', 'none' );
+		color: color( 'contrast' );
+
+		&.current,
+		&:hover {
+			background-color: color( 'contrast' );
+			color: color( 'white' );
+		}
+	}
+
+	/* Status labels: black, outlined while waiting, red when something's wrong
+	-------------------------------------------------------------- */
+
+	.wcv-status {
+		background-color: color( 'contrast' );
+		border: custom( 'border-width', 'medium' ) solid color( 'contrast' );
+		border-radius: preset( 'border-radius', 'none' );
+		color: color( 'white' );
+		font-family: font( 'body' );
+		font-size: font-size( 'medium' );
+		font-weight: 700;
+		line-height: line-height( 'small' );
+		padding: spacing( 10 ) spacing( 20 );
+		text-transform: none;
+	}
+
+	.wcv-status--pending,
+	.wcv-status--not-shipped,
+	.wcv-status--on-hold,
+	.product-status--pending,
+	.product-status--draft,
+	.product-status--onbackorder {
+		background-color: transparent;
+		color: color( 'contrast' );
+	}
+
+	.wcv-status--cancelled,
+	.wcv-status--refunded,
+	.product-status--outofstock,
+	.wcv-sale-badge {
+		background-color: color( 'accent-1' );
+		border-color: color( 'accent-1' );
+		border-radius: preset( 'border-radius', 'none' );
+	}
+
+	/* Boxes: dashboard panels, accordions, variations, uploads, pop-ups
+	-------------------------------------------------------------- */
+
+	.wcv-section,
+	.wcv-product-accordion,
+	.wcv_variation,
+	.woocommerce_attribute,
+	.wcv-store-setup-step-content,
+	.wcv-more-dropdown,
+	.wcv-export-dropdown {
+		background-color: color( 'white' );
+		border: custom( 'border-width', 'medium' ) solid color( 'contrast' );
+		border-radius: preset( 'border-radius', 'none' ) !important;
+		box-shadow: none;
+	}
+
+	/* Tab panels. No border-style: only the phone accordion has a border to color. */
+	.wcv-accordion-content {
+		border-color: color( 'contrast' );
+		border-radius: preset( 'border-radius', 'none' );
+		border-width: custom( 'border-width', 'medium' );
+	}
+
+	.wcv-product-media,
+	.wcv-section-bg-light,
+	.wcv-sales-snapshot-item,
+	.billing-details {
+		background-color: color( 'base' );
+		border-radius: preset( 'border-radius', 'none' );
+	}
+
+	.wcv-section .wcv-sales-snapshot-content .wcv-sales-snapshot-item {
+		background-color: color( 'base' );
+		border-radius: preset( 'border-radius', 'none' );
+
+		.wcv-sales-snapshot-item-icon {
+			background-color: color( 'contrast' );
+		}
+
+		.wcv-sales-snapshot-item-value {
+			font-family: font( 'heading' );
+			font-size: font-size( 'x-large' );
+			font-weight: 400;
+		}
+
+		.wcv-sales-snapshot-item-value,
+		.wcv-sales-snapshot-item-label,
+		.wcv-sales-snapshot-item-comparison {
+			color: color( 'contrast' );
+		}
+
+		.wcv-sales-snapshot-item-comparison.negative {
+			color: color( 'accent-1' );
+		}
+	}
+
+	.wcv-view-btn,
+	.wcv-view-more {
+		border: custom( 'border-width', 'medium' ) solid color( 'contrast' );
+		border-radius: preset( 'border-radius', 'none' );
+		color: color( 'contrast' );
+		font-weight: 700;
+
+		&:hover {
+			background-color: color( 'contrast' );
+			color: color( 'white' );
+		}
+	}
+
+	.wcv-accordion-title {
+		border-color: color( 'contrast' );
+		border-radius: preset( 'border-radius', 'none' );
+		color: color( 'contrast' );
+		font-family: font( 'heading' );
+		font-size: font-size( 'large' );
+		font-weight: 400;
+
+		&::after {
+			border-color: color( 'contrast' );
+		}
+
+		&.active {
+			background: none;
+			color: color( 'contrast' );
+		}
+
+		&.active h3 {
+			color: color( 'contrast' );
+		}
+	}
+
+	.caret {
+		color: color( 'contrast' );
+	}
+
+	.wcv-upload-files-input {
+		background-color: color( 'white' );
+		border: custom( 'border-width', 'medium' ) dashed color( 'contrast' );
+		border-radius: preset( 'border-radius', 'none' );
+	}
+
+	.wcv-featuredimg img,
+	.upload_image_button,
+	.upload_image_button img,
+	#product_images_container ul li.wcv-gallery-image,
+	#product_images_container ul li.wcv-gallery-image img {
+		border-radius: preset( 'border-radius', 'none' );
+
+		&:hover {
+			box-shadow: 0 0 0 custom( 'border-width', 'medium' ) color( 'accent-1' );
+		}
+	}
+
+	.wcv-media-uploader-featured-delete,
+	.upload_image_button .wcv_remove,
+	#product_images_container ul ul.actions li a {
+		background-color: color( 'contrast' );
+
+		&:hover {
+			background-color: color( 'accent-1' );
+		}
+	}
+
+	.wcv-modal {
+		border-radius: preset( 'border-radius', 'none' );
+
+		.order-detail-icon {
+			background-color: color( 'base' );
+			border-color: color( 'white' );
+		}
+
+		.order-detail-icon .wcv-icon {
+			fill: color( 'contrast' );
+		}
+	}
+
+	/* Tabs: settings and the product form
+	-------------------------------------------------------------- */
+
+	.wcv-tabs-overflow-wrapper,
+	.wcv-tabs .tabs-nav,
+	#product-meta-tabs {
+		background-color: color( 'contrast' );
+		border: 0;
+		border-radius: preset( 'border-radius', 'none' );
+		box-shadow: none;
+	}
+
+	.wcv-tabs .tabs-nav li a,
+	#wcv-product-edit .tabs-nav li a,
+	.wcv-tabs .wcv-more-btn {
+		border: 0;
+		border-radius: preset( 'border-radius', 'none' );
+		color: color( 'white' );
+		font-family: font( 'heading' );
+		font-size: font-size( 'large' );
+		line-height: line-height( 'small' );
+		padding-block: spacing( 20 );
+		text-transform: uppercase;
+	}
+
+	.wcv-dot {
+		background-color: color( 'accent-1' );
+	}
+
+	.wcv-tabs .tabs-nav li a .wcv-dot {
+		right: spacing( 10 );
+		top: spacing( 20 );
+	}
+
+	.wcv-store-setting-section {
+		border-bottom-color: color( 'contrast' );
+		border-bottom-width: custom( 'border-width', 'medium' );
+	}
+
+	.wcv-tabs .tabs-nav li:not( .active ) a:hover,
+	.wcv-tabs .wcv-more-btn:hover {
+		background-color: color( 'accent-1' );
+	}
+
+	.wcv-tabs .tabs-nav li.active a,
+	#wcv-product-edit .tabs-nav li.active a {
+		background-color: color( 'white' );
+		color: color( 'contrast' );
+	}
+
+	/* Info bubbles
+	-------------------------------------------------------------- */
+
+	.wcv-tip .content,
+	.wcv-tooltip .content {
+		background-color: color( 'contrast' );
+		border-radius: preset( 'border-radius', 'none' );
+		font-size: font-size( 'medium' );
+
+		.arrow {
+			border-bottom-color: color( 'contrast' );
+			border-top-color: color( 'contrast' );
+		}
+	}
+
+	/* Settings: API tab
+	-------------------------------------------------------------- */
+
+	.wcv-api-btn {
+		background-color: color( 'white' );
+		border: custom( 'border-width', 'medium' ) solid color( 'contrast' );
+		border-radius: preset( 'border-radius', 'none' );
+		color: color( 'contrast' );
+		font-family: font( 'heading' );
+		font-size: font-size( 'larger' );
+		font-weight: 400;
+		line-height: line-height( 'small' );
+		padding: spacing( 30 ) spacing( 40 );
+		text-transform: uppercase;
+	}
+
+	.wcv-api-btn-primary,
+	.wcv-api-btn-danger-solid {
+		background-color: color( 'accent-1' );
+		border-color: color( 'accent-1' );
+		color: color( 'white' );
+	}
+
+	.wcv-api-btn:hover,
+	.wcv-api-btn:focus {
+		background-color: color( 'contrast' );
+		border-color: color( 'contrast' );
+		color: color( 'white' );
+	}
+
+	.wcv-api-notice {
+		background-color: color( 'base' );
+		border: custom( 'border-width', 'medium' ) solid color( 'contrast' );
+		border-radius: preset( 'border-radius', 'none' );
+		color: color( 'contrast' );
+	}
+
+	.wcv-api-notice-error {
+		border-color: color( 'accent-1' );
+	}
+
+	.wcv-api-modal-dialog {
+		border-radius: preset( 'border-radius', 'none' );
+	}
+
+	/* Getting started steps
+	-------------------------------------------------------------- */
+
+	.wcv-store-setup-steps-wrapper {
+		.wcv-store-setup-progress-bar-fill,
+		.current .wcv-store-setup-step-content,
+		.current .wcv-store-setup-step-icon,
+		.completed .wcv-store-setup-step-icon {
+			background-color: color( 'contrast' );
+		}
+
+		.wcv-store-setup-step-icon,
+		.wcv-store-setup-steps .wcv-store-setup-step .wcv-store-setup-step-content {
+			border-color: color( 'contrast' );
+		}
+
+		.wcv-store-setup-step:not( .current, .completed ) .wcv-step-icon {
+			fill: color( 'contrast' );
+		}
+
+		.wcv-store-setup-step-title,
+		.wcv-store-setup-step-proceed {
+			color: color( 'contrast' );
+		}
+
+		.wcv-store-setup-step-proceed svg {
+			border-color: currentColor;
+		}
+
+		.current .wcv-store-setup-step-title,
+		.current .wcv-store-setup-step-proceed {
+			color: color( 'white' );
+		}
+	}
+}
