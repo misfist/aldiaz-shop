@@ -32,3 +32,12 @@
         color: var( --wc-secondary-text );
     }
 }
+
+.wc-block-mini-cart {
+	&__button {
+		&:hover,
+		&:focus {
+			background-color: transparent;
+		}
+	}
+}

@@ -15,11 +15,12 @@
         "name": "Large Footer"
     },
     "className": "wp-blocks-pattern-footer-large",
+    "align":"wide",
     "layout": {
         "type": "constrained"
     }
 }} -->
-<div class="wp-block-group wp-blocks-pattern-footer-large">
+<div class="wp-block-group alignwide wp-blocks-pattern-footer-large">
     <!-- wp:columns {"className":"alignwide"} -->
     <div class="wp-block-columns alignwide">
         <!-- wp:column {"verticalAlignment":"stretch","width":"20%"} -->
@@ -32,9 +33,15 @@
         <div class="wp-block-column"></div>
         <!-- /wp:column -->
 
-        <!-- wp:column {"verticalAlignment":"center","width":"20%","style":{"spacing":{"blockGap":"16px"}}} -->
-        <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:20%">
-            <!-- wp:navigation {"ref":212,"overlayMenu":"never","style":{"spacing":{"blockGap":"10px"}},"layout":{"overlayMenu":"never","type":"flex","orientation":"horizontal","justifyContent":"space-between"}} /-->
+        <!-- wp:column {"verticalAlignment":"center","width":"30%","style":{"spacing":{"blockGap":"16px"}}} -->
+        <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:30%">
+           <!-- wp:group {"metadata":{"name":"Navigation Group"},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"right"}} -->
+            <div class="wp-block-group">
+                <!-- wp:navigation {"overlayMenu":"never","className":"main-nav","layout":{"type":"flex","flexWrap":"wrap"}} /-->
+
+                <!-- wp:woocommerce/cart-link {"content":""} /-->
+            </div>
+            <!-- /wp:group -->
         </div>
         <!-- /wp:column -->
     </div>

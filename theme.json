@@ -508,7 +508,7 @@
 			"title": "Header"
 		},
 		{
-			"area": "header",
+			"area": "navigation-overlay",
 			"name": "navigation-overlay",
 			"title": "Navigation Overlay"
 		},

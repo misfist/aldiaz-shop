@@ -3,7 +3,6 @@
 
 .wp-block-woocommerce-product-collection {
 	margin-left: 0;
-	@include no-bullets;
 
 	.wc-block-product-template {
 		@include no-bullets;
