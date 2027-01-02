@@ -7,15 +7,22 @@
 // @forward 'wp-block-sass-utilities/config' with (
 //   $breakpoints: ( sm: 600px, md: 782px, lg: 1200px )
 // );
+@forward 'wp-block-sass-utilities/config' with (
+	$breakpoints: (
+		sm: 600px,
+		md: 782px,
+		lg: 1200px,
+	)
+);
 @use 'wp-block-sass-utilities/config' as *;
-@forward 'wp-block-sass-utilities/config';
 
 @forward 'wp-block-sass-utilities/components/button' with (
     $button-background-color: color('accent-1'),
 	$button-color: color('white'),
 	$button-radius: 0,
 	$button-border-color-outline: color('white'),
-	$button-color-outline: color('white')
+	$button-color-outline: color('white'),
+	$button-text-transform: uppercase
 );
 
 @forward 'wp-block-sass-utilities/components/card' with (

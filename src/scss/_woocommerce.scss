@@ -34,6 +34,10 @@
 }
 
 .wc-block-mini-cart {
+	&:has( button:disabled ) {
+		display: none;
+	}
+
 	&__button {
 		&:hover,
 		&:focus {
