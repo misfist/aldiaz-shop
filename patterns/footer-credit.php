@@ -6,8 +6,16 @@
  * Block Types: core/template-part/footer
  */
 ?>
- <!-- wp:columns {"verticalAlignment":"top","metadata":{"patternName":"aldiaz-shop/footer-credit","name":"Footer Credit"},"align":"wide","className":"align-wide"} -->
-<div class="wp-block-columns alignwide are-vertically-aligned-top is-not-stacked-on-mobile align-wide">
+<!-- wp:columns {
+	"verticalAlignment": "top",
+	"metadata": {
+		"patternName": "aldiaz-shop/footer-credit",
+		"name": "Footer Credit"
+	},
+	"align": "wide",
+	"className": "wp-blocks-pattern-footer-large"
+} -->
+<div class="wp-block-columns alignwide are-vertically-aligned-top is-not-stacked-on-mobile wp-blocks-pattern-footer-large">
 	<!-- wp:column {"verticalAlignment":"top"} -->
 	<div class="wp-block-column is-vertically-aligned-top">
 		<!-- wp:site-title /-->
@@ -23,14 +31,16 @@
 	<!-- wp:column {"verticalAlignment":"top"} -->
 	<div class="wp-block-column is-vertically-aligned-top">
 		<!-- wp:paragraph {"align":"right"} -->
-		<p class="has-text-align-right"><?php
+		<p class="has-text-align-right">
+		<?php
 			printf(
 				/* translators: 1: current year, 2: site name */
 				esc_html__( '© %1$s %2$s', 'aldiaz-shop' ),
 				esc_html( gmdate( 'Y' ) ),
 				esc_html( get_bloginfo( 'name' ) )
 			);
-		?></p>
+			?>
+		</p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:column -->

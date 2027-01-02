@@ -1,0 +1,23 @@
+@use 'sass:map';
+@use '../../config' as *;
+
+.wc-block-grid {
+	&__products {
+		@include auto-grid( 4, 16rem );
+	}
+
+	&__product-image {
+		background-color: color( 'accent-6' );
+	}
+
+	.wp-block-post-title {
+		margin-block: 0;
+
+		a {
+			&:hover,
+			&:focus {
+				color: color( 'base' );
+			}
+		}
+	}
+}

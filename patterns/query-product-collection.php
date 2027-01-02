@@ -52,7 +52,7 @@
     <!-- wp:woocommerce/product-template -->
         <!-- wp:group {"tagName":"header","metadata":{"name":"Card Header"},"className":"card-header","layout":{"type":"default"}} -->
         <header class="wp-block-group card-header">
-            <!-- wp:woocommerce/product-image {"showSaleBadge":true,"imageSizing":"thumbnail"} -->
+            <!-- wp:woocommerce/product-image {"showSaleBadge":true,"imageSizing":"thumbnail"} /-->
             <!-- wp:woocommerce/product-sale-badge {"align":"right"} /-->
             <!-- /wp:woocommerce/product-image -->
         </header>

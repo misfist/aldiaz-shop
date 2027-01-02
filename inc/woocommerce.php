@@ -178,3 +178,61 @@ function toggle_loop_sold_by(): void {
 	}
 }
 add_action( 'woocommerce_after_shop_loop_item', __NAMESPACE__ . '\toggle_loop_sold_by', 1 );
+
+/**
+ * Give a legacy product grid item the markup of a Product Collection item.
+ *
+ * Builds the card: the image in the header, the title and price in the body,
+ * and the button in the footer. The price, rating and button keep the legacy
+ * markup WooCommerce builds for them. The image is built here, so the link
+ * can sit inside its container.
+ *
+ * @since 0.1.7
+ *
+ * @param string      $html    Product grid item HTML.
+ * @param object      $data    Parts of the item: permalink, image, title, rating, price, badge and button.
+ * @param \WC_Product $product Product object.
+ *
+ * @return string The item as a card.
+ */
+function modify_product_grid_item_html( string $html, object $data, \WC_Product $product ): string {
+	$item_classes = implode( ' ', wc_get_product_class( array( 'wc-block-product', 'card' ), $product ) );
+	$permalink    = esc_url( $product->get_permalink() );
+	$image        = $product->get_image( 'thumbnail', array( 'alt' => $product->get_name() ) );
+
+	// The badge, image, rating, price and button are HTML WooCommerce has already escaped.
+	// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
+	ob_start();
+	?>
+	<li class="<?php echo esc_attr( $item_classes ); ?>">
+		<header class="wp-block-group card-header">
+			<?php echo $data->badge; ?>
+			<?php // The legacy image is empty when the block hides it. ?>
+			<?php if ( '' !== $data->image ) : ?>
+				<div class="wc-block-grid__product-image">
+					<a href="<?php echo $permalink; ?>"><?php echo $image; ?></a>
+				</div>
+			<?php endif; ?>
+		</header>
+		<div class="wp-block-group card-body">
+			<?php // The legacy title is empty when the block hides it. ?>
+			<?php if ( '' !== $data->title ) : ?>
+				<h2 class="card-title wp-block-post-title has-text-align-center">
+					<a href="<?php echo $permalink; ?>"><?php echo wp_kses_post( $product->get_title() ); ?></a>
+				</h2>
+			<?php endif; ?>
+			<?php echo $data->rating; ?>
+			<?php echo $data->price; ?>
+		</div>
+		<footer class="wp-block-group card-actions">
+			<?php echo $data->button; ?>
+		</footer>
+	</li>
+	<?php
+	$item = ob_get_contents();
+	ob_end_clean();
+	// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
+
+	return $item;
+}
+add_filter( 'woocommerce_blocks_product_grid_item_html', __NAMESPACE__ . '\modify_product_grid_item_html', 10, 3 );
