@@ -44,6 +44,13 @@ header {
 	}
 }
 
+@include breakpoint( sm ) {
+	header
+		.wp-block-group > .wc-block-mini-cart {
+			order: -1;
+		}
+}
+
 /* The open phone menu sits on the same black as the band. */
 .wp-block-navigation {
 	ul > li {

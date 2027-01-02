@@ -508,11 +508,6 @@
 			"title": "Header"
 		},
 		{
-			"area": "navigation-overlay",
-			"name": "navigation-overlay",
-			"title": "Navigation Overlay"
-		},
-		{
 			"area": "footer",
 			"name": "footer",
 			"title": "Footer"
