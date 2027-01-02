@@ -31,7 +31,7 @@ jobs:
 
       - name: Deploy via rsync
         run: |
-          rsync -avz -e 'ssh -p ${{ secrets.SSH_PORT }}' --include='vendor/' \
+          rsync -avz --delete -e 'ssh -p ${{ secrets.SSH_PORT }}' --include='vendor/' \
             --filter=':- .gitignore' \
             --exclude='.git' \
             --exclude='.github' \
